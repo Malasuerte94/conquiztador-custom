@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+coverage/
+*.tsbuildinfo
+apps/web/src/**/*.js
+apps/web/src/**/*.d.ts
+apps/web/vite.config.js
+apps/web/vite.config.d.ts
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local data
+data/*.sqlite
+data/*.sqlite-*
+**/data/*.sqlite
+**/data/*.sqlite-*
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+!.vscode/extensions.json

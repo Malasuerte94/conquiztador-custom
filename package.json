@@ -1,0 +1,24 @@
+{
+  "name": "conquizitdor",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @conquizitdor/shared && concurrently -n api,web -c cyan,green \"npm run dev -w @conquizitdor/api\" \"npm run dev -w @conquizitdor/web\"",
+    "allow-port-80": "sudo setcap 'cap_net_bind_service=+ep' \"$(readlink -f $(command -v node))\"",
+    "who-uses-port-80": "sudo ss -ltnp 'sport = :80'",
+    "setup-apache-dev": "sudo a2enmod proxy proxy_http proxy_wstunnel rewrite headers && sudo cp deploy/apache/conquizitdor-dev.conf /etc/apache2/sites-available/conquizitdor-dev.conf && sudo a2dissite 000-default.conf && sudo a2ensite conquizitdor-dev.conf && sudo systemctl reload apache2",
+    "show-windows-portproxy": "powershell.exe -NoProfile -Command \"& C:\\\\Windows\\\\System32\\\\netsh.exe interface portproxy show v4tov4\"",
+    "generate-questions": "node scripts/generate-interesting-questions.mjs",
+    "build": "npm run build -w @conquizitdor/shared && npm run build -w @conquizitdor/api && npm run build -w @conquizitdor/web",
+    "typecheck": "npm run build -w @conquizitdor/shared && npm run typecheck -w @conquizitdor/api && npm run typecheck -w @conquizitdor/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.3"
+  }
+}
